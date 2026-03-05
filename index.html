@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gangetabellen-Sprint</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Startskjerm -->
+        <div id="start-screen" class="screen active">
+            <h1>Gangetabellen-Sprint</h1>
+            <p class="subtitle">Hvor fort kan du gangetabellen?</p>
+            <div class="start-info">
+                <p>10 spørsmål per runde</p>
+                <p>Skriv svaret og trykk Enter</p>
+                <p class="penalty">+10 sekunder straffetid per feil svar!</p>
+            </div>
+            <button id="start-btn" class="btn btn-primary">Start Spill</button>
+            <div class="highscore-section">
+                <h3>Din beste tid:</h3>
+                <p id="best-time">Ingen registrert</p>
+            </div>
+        </div>
+
+        <!-- Spillskjerm -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="progress">
+                    <span id="question-counter">Spørsmål 1/10</span>
+                </div>
+                <div class="timer">
+                    <span id="timer">0:00</span>
+                </div>
+            </div>
+
+            <div class="question-container" id="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="problem-display" id="problem-display"></div>
+                <div class="answer-input-container">
+                    <input type="number" id="answer-input" class="answer-input" placeholder="Skriv svaret..." autocomplete="off">
+                    <button id="submit-btn" class="btn btn-submit">Svar</button>
+                </div>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <!-- Resultatskjerm -->
+        <div id="result-screen" class="screen">
+            <h2>Resultat</h2>
+            <div class="result-stats">
+                <div class="stat">
+                    <span class="stat-label">Tid brukt:</span>
+                    <span id="total-time" class="stat-value"></span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Straffetid:</span>
+                    <span id="penalty-time" class="stat-value penalty"></span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Total tid:</span>
+                    <span id="final-time" class="stat-value highlight"></span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Riktige svar:</span>
+                    <span id="correct-count" class="stat-value"></span>
+                </div>
+            </div>
+            <button id="play-again-btn" class="btn btn-primary">Spill Igjen</button>
+            <button id="back-btn" class="btn btn-secondary">Tilbake til Start</button>
+            
+            <!-- Highscore-tabell -->
+            <div class="highscore-table-container">
+                <h3>Dine beste resultater</h3>
+                <table class="highscore-table">
+                    <thead>
+                        <tr>
+                            <th>Plass</th>
+                            <th>Total tid</th>
+                            <th>Riktige</th>
+                            <th>Dato</th>
+                        </tr>
+                    </thead>
+                    <tbody id="highscore-list">
+                        <!-- Fylles inn av JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
